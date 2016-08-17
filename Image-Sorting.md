@@ -12,7 +12,7 @@ While the first one shows off his winning smile, most of the fish's body is obsc
 Because fish have such a variety of colors and body forms, it isn't feasible to have the computer recognize all types of fishes and sort images that way. Instead, the script uses HSV color histograms of five basic regions of the image - four corners and the center:
 
 ![Corners](https://github.com/nitlon/spiderfish/blob/master/Images/failCorner2.png)
-![Center](https://github.com/nitlon/spiderfish/blob/master/Images/failCtr2.png)
+![Center](https://github.com/nitlon/spiderFish/blob/master/Images/failCtr2.png)
 
 The corners are defined as the four quadrants of the image masked by a central ellipse that is 80% of the height and width of the image. The center is defined by an ellipse that is 50% of the height and width of the image; these parameters can be adjusted in the colordescriptor.py script.
 

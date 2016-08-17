@@ -46,5 +46,33 @@ Similarly, in this image where the fish is very small, they overlap because much
 
 # Decision tree
 
+Behold, the dreaded flowchart:  
+![Flowchart](https://github.com/nitlon/spiderfish/blob/master/Images/spiderfish_flowchart.002.jpeg)
 
+An image has to pass a mix of strict and lenient checks based on color uniformity, corner-corner similarity, and corner-center dissimilarity. The more checks it passes, the better. An image can pass either one strict check and one lenient check, or several lenient checks. For example, the good image above scores high on corner uniformity (an average of fewer than 2 peaks per corner), so all it has to pass is a check that the center of the image is somewhat different from the corners (in this case, that the corner-center correlation coefficient is less than 0.998). This image passes one strict and one lenient check. On the other hand, we could have an image like this:
 
+![softPass](https://github.com/nitlon/spiderfish/blob/master/Images/soft4_SoftPassCtr.png)
+
+The image fails the check for uniformity (each corner has a fairly broad color histogram), but the corners are somewhat similar, and they are also fairly dissimilar from the center (purple triangles), which has minimal overlap with any of the four corners. This image passes several lenient checks but none of the strict checks.
+
+# Tweaking
+
+The thresholds for what counts as 'very high', 'fairly high', 'fairly low,' etc, are different for each checkpoint, and have been tuned using several different fish families. If the image classifier has a high error rate, try tweaking these parameters in Sorting.py, lines 67-77 (values as of 8/16/2016):
+```python
+strictMean = 1.5
+softMean = 4
+peakThresh = 0.5
+
+baseCtr = 0.998
+strictCtr = 0.25
+softCtr = 0.11
+maxCtr = 0.15
+
+softCorr = 0.8
+failCorr = 0.9
+```
+
+* If the classifier is **too strict**: try increasing any of the parameters except `maxCtr` or decreasing `maxCtr`.
+* If the classifier is **too lenient**: try decreasing any of the parameters except `maxCtr` or increasing `maxCtr`.
+
+It is recommended that you only adjust one parameter at a time, since subtle thresholding can produce dramatic results, unless the classifier is seriously in error.

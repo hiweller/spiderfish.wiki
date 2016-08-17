@@ -13,6 +13,7 @@ Because fish have such a variety of colors and body forms, it isn't feasible to 
 The corners are defined as the four quadrants of the image masked by a central ellipse that is 80% of the height and width of the image. The center is defined by an ellipse that is 50% of the height and width of the image; these parameters can be adjusted in the colordescriptor.py script.
 
 **1. Corner uniformity**  
+
 Many species pictures on Fishbase have relatively uniform, matte backgrounds, especially for posed dead specimens. One easy way to check this is with color histograms of the four corners:  
 ![PassCorners](https://github.com/nitlon/spiderfish/blob/master/Images/pass_StrictPassCorner.png)
 ![FailCorners](https://github.com/nitlon/spiderfish/blob/master/Images/fail_FailCorner.png)  

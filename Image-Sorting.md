@@ -11,8 +11,8 @@ While the first one shows off his winning smile, most of the fish's body is obsc
 
 Because fish have such a variety of colors and body forms, it isn't feasible to have the computer recognize all types of fishes and sort images that way. Instead, the script uses HSV color histograms of five basic regions of the image - four corners and the center:
 
-![Corners](https://github.com/nitlon/spiderfish/blob/master/Images/failCorner.png)
-![Center](https://github.com/nitlon/spiderfish/blob/master/Images/failCtr.png)
+![Corners](https://github.com/nitlon/spiderfish/blob/master/Images/failCorner2.png)
+![Center](https://github.com/nitlon/spiderfish/blob/master/Images/failCtr2.png)
 
 The corners are defined as the four quadrants of the image masked by a central ellipse that is 80% of the height and width of the image. The center is defined by an ellipse that is 50% of the height and width of the image; these parameters can be adjusted in the colordescriptor.py script.
 
@@ -20,7 +20,7 @@ The corners are defined as the four quadrants of the image masked by a central e
 Many species pictures on Fishbase have relatively uniform, matte backgrounds, especially for posed dead specimens. One easy way to check this is with color histograms of the four corners:
 
 ![PassCorners](https://github.com/nitlon/spiderfish/blob/master/Images/pass_StrictPassCorner.png)
-![FailCorners](https://github.com/nitlon/spiderfish/blob/master/Images/fail_FailCorner2.png)
+![FailCorners](https://github.com/nitlon/spiderfish/blob/master/Images/fail_FailCorner.png)
 
 Because the natural background has much more variation, there's a much wider spread of values in the second histogram. By contrast, in the first histogram, almost all the values are exactly clustered in a single bin, even for all four corners. This is checked by counting the number of peaks within a given threshold of the highest peak for every corner. On a perfectly uniform background, each corner will have only 1 high peak per corner; on a background with natural variation, there will be many peaks. Even on a relatively uniform background with some variation there are still very few peaks, although there is more than one:
 

@@ -58,7 +58,6 @@ softCorr = 0.8
 failCorr = 0.9
 ```
 
-* If the classifier is **too strict**: try increasing any of the parameters except `maxCtr` or decreasing `maxCtr`.
-* If the classifier is **too lenient**: try decreasing any of the parameters except `maxCtr` or increasing `maxCtr`.
-
+* If the classifier is **too strict**: try *increasing* any of 'Mean' or 'Ctr' parameters or *decreasing* the 'Corr' parameters.
+* If the classifier is **too lenient**: try *decreasing* any of 'Mean' or 'Ctr' parameters or *increasing* the 'Corr' parameters.
 It is recommended that you only adjust one parameter at a time, since subtle thresholding can produce dramatic results, unless the classifier is seriously in error.
